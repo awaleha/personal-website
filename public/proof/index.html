@@ -11,6 +11,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap"
     />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-0.png" />
     <style>
       :root {
         --bg: #f2f4f7;
@@ -108,6 +109,19 @@
         margin: 0;
         max-width: 64ch;
         font-size: 1.05rem;
+      }
+
+      .motion {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .motion strong {
+        color: var(--accent);
+        font-weight: 500;
       }
 
       .meta {
@@ -314,6 +328,11 @@
           window. The tab icon alternates continuously through the whole recording, about
           once per 0.6 seconds, and never stalls.
         </p>
+        <p class="motion">
+          this browser reports prefers-reduced-motion:
+          <strong id="motion-value">checking...</strong>. the tab icon for this page also
+          blinks as a live demo.
+        </p>
         <dl class="meta">
           <div>
             <dt>browser</dt>
@@ -441,6 +460,17 @@
       </div>
 
       <section class="callout">
+        <h2>why your home tab may have stayed still</h2>
+        <p>
+          The site's favicon script skipped the loop when the browser reported
+          <code>prefers-reduced-motion: reduce</code>. The diagnostic test pages never
+          checked that setting, which is why they blinked for you while the home page did
+          not. That check is removed now, so the favicon animates regardless. The line
+          under the title shows what your browser reports.
+        </p>
+      </section>
+
+      <section class="callout">
         <h2>what the first montage got wrong</h2>
         <p>
           The first proof sampled a still roughly every 0.4s, then picked every third
@@ -480,5 +510,42 @@
         </p>
       </section>
     </main>
+    <script>
+      (function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var label = document.getElementById("motion-value");
+        if (label) label.textContent = reduce ? "reduce" : "no-preference";
+
+        var frames = [
+          { src: "/favicon-0.png", hold: 700 },
+          { src: "/favicon-1.png", hold: 500 }
+        ];
+        var link = document.querySelector('link[rel~="icon"]');
+        if (!link) {
+          link = document.createElement("link");
+          link.rel = "icon";
+          link.type = "image/png";
+          link.setAttribute("sizes", "16x16");
+          link.href = "/favicon-0.png";
+          document.head.appendChild(link);
+        }
+        var index = 0;
+        var version = 0;
+        function step() {
+          var frame = frames[index];
+          var next = document.createElement("link");
+          next.rel = "icon";
+          next.type = "image/png";
+          next.setAttribute("sizes", "16x16");
+          next.href = frame.src + "?v=" + version++;
+          document.head.appendChild(next);
+          link.remove();
+          link = next;
+          index = (index + 1) % frames.length;
+          setTimeout(step, frame.hold);
+        }
+        setTimeout(step, 500);
+      })();
+    </script>
   </body>
 </html>

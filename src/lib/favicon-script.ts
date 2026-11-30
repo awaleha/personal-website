@@ -4,8 +4,6 @@
 // the icon link exists before hydration, and the first swap waits 500ms so
 // firefox has already resolved the initial icon.
 export const faviconScript = String.raw`(function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
   var frames = [
     { src: "/favicon-0.png", hold: 700 },
     { src: "/favicon-1.png", hold: 500 }
