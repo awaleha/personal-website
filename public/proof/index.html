@@ -20,6 +20,8 @@
         --line: #d7dde5;
         --accent: #1f6feb;
         --accent-soft: #e8f0fe;
+        --bar: #1f6feb;
+        --none: #b45309;
         color-scheme: light;
         --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
         --font-body: "Inter", system-ui, -apple-system, sans-serif;
@@ -35,6 +37,8 @@
           --line: #223041;
           --accent: #5b9dff;
           --accent-soft: #14263f;
+          --bar: #7fc0ff;
+          --none: #f0a15a;
           color-scheme: dark;
         }
       }
@@ -47,6 +51,8 @@
         --line: #223041;
         --accent: #5b9dff;
         --accent-soft: #14263f;
+        --bar: #7fc0ff;
+        --none: #f0a15a;
         color-scheme: dark;
       }
 
@@ -100,9 +106,8 @@
 
       .lede {
         margin: 0;
-        max-width: 62ch;
+        max-width: 64ch;
         font-size: 1.05rem;
-        color: var(--ink);
       }
 
       .meta {
@@ -126,6 +131,38 @@
         overflow-wrap: anywhere;
       }
 
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        gap: 1px;
+        margin: 1.75rem 0 0;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+        background: var(--line);
+      }
+
+      .stat {
+        background: var(--panel);
+        padding: 1rem 1.1rem 1.1rem;
+        display: grid;
+        gap: 0.2rem;
+      }
+
+      .stat .value {
+        font-family: var(--font-mono);
+        font-size: clamp(1.5rem, 3vw, 2.1rem);
+        font-weight: 500;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stat .label {
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
       .figures {
         display: grid;
         gap: 1.25rem;
@@ -140,21 +177,15 @@
         border-radius: 6px;
       }
 
-      figure img {
+      figure img,
+      figure svg {
         display: block;
         width: 100%;
         height: auto;
         border-radius: 2px;
       }
 
-      .blink-wrap {
-        display: grid;
-        justify-items: start;
-        gap: 0.75rem;
-      }
-
-      .blink-gif,
-      .blink-static {
+      .icon-gif {
         width: 192px;
         height: 192px;
         image-rendering: pixelated;
@@ -162,18 +193,9 @@
         background: var(--bg);
       }
 
-      .blink-static {
-        display: none;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .blink-gif {
-          display: none;
-        }
-
-        .blink-static {
-          display: block;
-        }
+      .states {
+        max-width: 384px;
+        image-rendering: pixelated;
       }
 
       figcaption {
@@ -185,8 +207,53 @@
         font-variant-numeric: tabular-nums;
       }
 
+      .timeline {
+        color: var(--ink);
+      }
+
+      .anim-note {
+        display: none;
+        margin: 0.6rem 0 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--none);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .icon-gif {
+          display: none;
+        }
+
+        .anim-note {
+          display: block;
+        }
+      }
+
+      .callout {
+        margin-top: 2rem;
+        padding: 1rem 1.1rem;
+        background: var(--accent-soft);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .callout h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 600;
+      }
+
+      .callout p {
+        margin: 0;
+        max-width: 72ch;
+        font-size: 0.92rem;
+      }
+
       .method {
-        margin-top: 2.25rem;
+        margin-top: 2rem;
         padding-top: 1.5rem;
         border-top: 1px solid var(--line);
         display: grid;
@@ -206,12 +273,12 @@
         padding-left: 1.25rem;
         display: grid;
         gap: 0.35rem;
-        max-width: 70ch;
+        max-width: 72ch;
       }
 
       .method p {
         margin: 0;
-        max-width: 70ch;
+        max-width: 72ch;
         color: var(--muted);
         font-size: 0.92rem;
       }
@@ -225,19 +292,12 @@
         border-radius: 3px;
       }
 
-      a:focus-visible,
-      button:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-
       @media (max-width: 640px) {
         .page {
           padding-block: 2rem 3rem;
         }
 
-        .blink-gif,
-        .blink-static {
+        .icon-gif {
           width: 144px;
           height: 144px;
         }
@@ -247,103 +307,176 @@
   <body>
     <main class="page">
       <header class="hero">
-        <p class="eyebrow">screenshot evidence · 2026-11-27</p>
+        <p class="eyebrow">screen recording · 2026-11-30</p>
         <h1>Firefox 161 favicon proof</h1>
         <p class="lede">
-          The home page tab icon alternates between its two frames in a real headed Firefox
-          161 window. This was captured from the preview build, not from the headless
-          browser.
+          A 12-second, 30fps capture of the preview home page in a headed Firefox 161
+          window. The tab icon alternates continuously through the whole recording, about
+          once per 0.6 seconds, and never stalls.
         </p>
         <dl class="meta">
-          <div>
-            <dt>build</dt>
-            <dd>cfc9049</dd>
-          </div>
           <div>
             <dt>browser</dt>
             <dd>firefox 161.0, official linux build</dd>
           </div>
           <div>
-            <dt>profile</dt>
-            <dd>fresh, no extensions</dd>
-          </div>
-          <div>
             <dt>page</dt>
             <dd>favicon-gif.personal-website-44w.pages.dev</dd>
+          </div>
+          <div>
+            <dt>capture</dt>
+            <dd>ffmpeg x11grab, 30fps, 12.0s</dd>
+          </div>
+          <div>
+            <dt>profile</dt>
+            <dd>fresh, no extensions</dd>
           </div>
         </dl>
       </header>
 
+      <div class="stats" aria-label="Measured results">
+        <div class="stat">
+          <span class="value">20</span>
+          <span class="label">state changes in 12s</span>
+        </div>
+        <div class="stat">
+          <span class="value">681 / 520</span>
+          <span class="label">average hold, bar / none (ms)</span>
+        </div>
+        <div class="stat">
+          <span class="value">360</span>
+          <span class="label">frames classified at 30fps</span>
+        </div>
+        <div class="stat">
+          <span class="value">0</span>
+          <span class="label">frames between the two states</span>
+        </div>
+      </div>
+
       <div class="figures">
         <figure>
-          <div class="blink-wrap">
-            <img
-              class="blink-gif"
-              src="tab-blink.gif"
-              alt="Animated crop of the Firefox tab icon, the small white bar under the angle bracket toggling on and off"
-              width="192"
-              height="192"
-            />
-            <img
-              class="blink-static"
-              src="tab0.png"
-              alt="Enlarged crop of the Firefox tab icon"
-              width="192"
-              height="192"
-            />
-          </div>
+          <img
+            class="icon-gif"
+            src="tabicon-realtime.gif"
+            alt="Animated crop of the Firefox tab icon over 12 seconds, the white bar appearing and disappearing about once per 0.6 seconds"
+            width="192"
+            height="192"
+          />
+          <p class="anim-note">
+            animation hidden because reduced motion is on. the contact sheet below shows
+            the same sequence as stills.
+          </p>
           <figcaption>
-            tab icon, screenshot every 250ms. the white bar at the bottom of the &lt;
-            appears and disappears. motion is reduced on this page, so the still frame is
-            shown here.
+            real time. 120 frames at 100ms each, 12.0s total, 19 state changes. the bottom
+            bar holds for roughly half a second in each state.
           </figcaption>
         </figure>
 
         <figure>
           <img
-            src="crops.png"
-            alt="Six enlarged tab icon stills in a row, alternating between the bar visible and hidden"
-            width="1152"
+            class="icon-gif"
+            src="tabicon-slow.gif"
+            alt="Slow-motion crop of the tab icon, each state held long enough to read"
+            width="192"
             height="192"
           />
           <figcaption>
-            six stills, 0.75s apart: bar, no bar, bar, no bar, bar, no bar. the icon
-            itself never changes; only the small bottom bar toggles.
+            3x slow motion. a 3.6s excerpt stretched to 10.8s, so each 0.5 to 0.7 second
+            hold becomes 1.5 to 2.2 seconds on screen.
           </figcaption>
         </figure>
 
         <figure>
           <img
-            src="screen0.png"
-            alt="Full Firefox 161 window at 1280 by 900 showing the personal site and the first-run welcome dialog"
+            class="states"
+            src="states_compare.png"
+            alt="Two magnified tab icons side by side: left has a grey bottom bar, right has none"
+            width="384"
+            height="192"
+          />
+          <figcaption>
+            the two states, magnified. left: bar present. right: bar absent. that bottom
+            bar is the entire animation.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="timeline">
+            <svg viewBox="0 0 1000 200" role="img" aria-label="Step chart of the tab icon bar state across 12 seconds, alternating about every 0.5 to 0.7 seconds">
+              <line x1="56.0" y1="24" x2="56.0" y2="160" stroke="var(--line)" stroke-width="1"/><text x="56.0" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">0</text><line x1="133.3" y1="24" x2="133.3" y2="160" stroke="var(--line)" stroke-width="1"/><text x="133.3" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">1</text><line x1="210.7" y1="24" x2="210.7" y2="160" stroke="var(--line)" stroke-width="1"/><text x="210.7" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">2</text><line x1="288.0" y1="24" x2="288.0" y2="160" stroke="var(--line)" stroke-width="1"/><text x="288.0" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">3</text><line x1="365.3" y1="24" x2="365.3" y2="160" stroke="var(--line)" stroke-width="1"/><text x="365.3" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">4</text><line x1="442.7" y1="24" x2="442.7" y2="160" stroke="var(--line)" stroke-width="1"/><text x="442.7" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">5</text><line x1="520.0" y1="24" x2="520.0" y2="160" stroke="var(--line)" stroke-width="1"/><text x="520.0" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">6</text><line x1="597.3" y1="24" x2="597.3" y2="160" stroke="var(--line)" stroke-width="1"/><text x="597.3" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">7</text><line x1="674.7" y1="24" x2="674.7" y2="160" stroke="var(--line)" stroke-width="1"/><text x="674.7" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">8</text><line x1="752.0" y1="24" x2="752.0" y2="160" stroke="var(--line)" stroke-width="1"/><text x="752.0" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">9</text><line x1="829.3" y1="24" x2="829.3" y2="160" stroke="var(--line)" stroke-width="1"/><text x="829.3" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">10</text><line x1="906.7" y1="24" x2="906.7" y2="160" stroke="var(--line)" stroke-width="1"/><text x="906.7" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">11</text><line x1="984.0" y1="24" x2="984.0" y2="160" stroke="var(--line)" stroke-width="1"/><text x="984.0" y="184" text-anchor="middle" font-size="13" fill="var(--muted)">12</text><text x="48" y="71" text-anchor="end" font-size="14" fill="var(--bar)">bar</text><text x="48" y="131" text-anchor="end" font-size="14" fill="var(--none)">none</text>
+              <path d="M 56.0 66 H 58.6 V 126 H 97.2 V 66 H 154.0 V 126 H 190.0 V 66 H 246.8 V 126 H 285.4 V 66 H 339.6 V 126 H 378.2 V 66 H 432.4 V 126 H 471.0 V 66 H 522.6 V 126 H 576.7 V 66 H 615.4 V 126 H 656.6 V 66 H 710.8 V 126 H 749.4 V 66 H 803.6 V 126 H 842.2 V 66 H 896.4 V 126 H 935.0 V 66 H 984.0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <figcaption>
+            every transition in the 30fps capture, plotted against time in seconds. 20
+            changes, 19 complete holds, no frame lands between the two states.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img
+            src="contact-sheet.png"
+            alt="Contact sheet of 24 tab icon crops every 0.2 seconds, labeled with time and bar state, showing repeated alternation"
+            width="960"
+            height="752"
+          />
+          <figcaption>
+            24 stills, one every 0.2s across 4.8s. labels are the measured state. the
+            alternation repeats four times in this window alone.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img
+            src="recordwindow.png"
+            alt="Full Firefox 161 window at 1280 by 900 showing the personal site home page"
             width="1280"
             height="900"
           />
           <figcaption>
-            full window, 1280x900. the first-run dialog is up because the profile is new;
-            the tab sits at top left. the icon crop above comes from this tab.
+            the window that was recorded, 1280x900, headed firefox 161. the first-run
+            dialog is up because the profile is new; the tab icon at top left is unaffected.
           </figcaption>
         </figure>
       </div>
 
+      <section class="callout">
+        <h2>what the first montage got wrong</h2>
+        <p>
+          The first proof sampled a still roughly every 0.4s, then picked every third
+          still for the montage. That put the six stills about 1.2s apart, almost exactly
+          one animation cycle (700ms bar + 500ms none), so they mostly landed on the same
+          phase. The six-still strip was aliased, not evidence of a single blink. This
+          recording samples every 33ms instead.
+        </p>
+      </section>
+
       <section class="method">
-        <h2>how this was taken</h2>
+        <h2>how this was measured</h2>
         <ol>
-          <li>Downloaded the official Firefox 161.0 Linux build from Mozilla.</li>
           <li>
-            Ran it headed on a virtual X display (Xvfb) with a fresh profile and no
-            add-ons.
+            Downloaded the official Firefox 161.0 Linux build from Mozilla and ran it
+            headed on a virtual X display (Xvfb), fresh profile, no add-ons.
           </li>
-          <li>Loaded the preview home page and let it settle.</li>
           <li>
-            Captured the root window with ImageMagick every 250ms, then cropped the 24x24
-            tab icon region from each shot.
+            Loaded the preview home page, then recorded the display with ffmpeg x11grab
+            for 12 seconds at 30fps.
+          </li>
+          <li>
+            Extracted the 24x24 tab icon crop from every frame and classified it by the
+            luminance of the bottom bar region. The two states scored 0 and about 310, so
+            the midpoint threshold left zero ambiguous frames.
+          </li>
+          <li>
+            Measured state runs at 30fps: 20 transitions, average holds 681ms (bar) and
+            520ms (none). The gif itself is authored at 700ms and 500ms, so the tab is
+            following it.
           </li>
         </ol>
         <p>
-          The static test pages (<code>/favicon-subtle</code>, <code>/favicon-created</code>,
-          <code>/favicon-blink</code>) animate the same way. This page records the home
-          page, which was the one reported static.
+          This page is a temporary dev-preview artifact. The static test pages
+          (<code>/favicon-subtle</code>, <code>/favicon-created</code>,
+          <code>/favicon-blink</code>) are still up for comparison.
         </p>
       </section>
     </main>
