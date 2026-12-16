@@ -162,13 +162,6 @@ export const gallery = {
       height: 1200,
     },
     {
-      src: "/images/gallery/img_1578.jpg",
-      alt: "photo",
-      caption: "2025",
-      width: 1200,
-      height: 1600,
-    },
-    {
       src: "/images/gallery/img_0610.jpg",
       alt: "photo",
       caption: "2024",
@@ -200,8 +193,8 @@ export const gallery = {
       src: "/images/gallery/005007240017.jpg",
       alt: "photo",
       caption: "2025",
-      width: 1600,
-      height: 1061,
+      width: 1061,
+      height: 1600,
     },
     {
       src: "/images/gallery/16107599_1488872577820359_322571038_o.jpg",
