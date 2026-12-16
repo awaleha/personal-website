@@ -18,6 +18,13 @@ export default function Work() {
           parts that didn't survive contact with reality.
         </p>
       </header>
+      <img
+        src="/images/linkedin-banner.png"
+        alt="linkedin banner: a pixel-art terminal window next to a git session that commits 340 files as cleanups and force pushes to main"
+        width={1584}
+        height={396}
+        className="mt-10 w-full rounded-[3px] border border-line md:mt-12"
+      />
       <div className="mt-12 border-t border-line">
         {projects.map((project) => (
           <ProjectRow key={project.slug} project={project} />
